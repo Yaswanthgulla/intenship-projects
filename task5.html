@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevDiary — A Blog for Web Developers</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #f2f0eb;
+    --ink: #1c1917;
+    --rust: #b45309;
+    --amber: #d97706;
+    --muted: #78716c;
+    --border: #e7e5e0;
+    --tag-bg: #fef3c7;
+    --tag-color: #92400e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; line-height: 1.6; }
+
+  /* HEADER */
+  header {
+    background: var(--ink); color: white;
+    padding: 3rem 5% 4rem;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; right: -5%; top: -20%;
+    width: 50vw; height: 150%;
+    background: repeating-linear-gradient(45deg, rgba(217,119,6,0.06) 0, rgba(217,119,6,0.06) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .blog-brand { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .blog-brand span { color: var(--amber); }
+  .blog-tagline { color: rgba(255,255,255,0.55); font-size: 1rem; }
+  .header-nav { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .header-nav a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; transition: color 0.3s; }
+  .header-nav a:hover, .header-nav a.active { color: var(--amber); }
+
+  /* LAYOUT */
+  .main-layout {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 320px; gap: 3rem;
+    padding: 3.5rem 5%;
+  }
+
+  /* FEATURED POST */
+  .featured-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 1rem; }
+  .featured-post {
+    background: var(--surface); border-radius: 16px; overflow: hidden;
+    margin-bottom: 2.5rem; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .featured-post:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(28,25,23,0.1); }
+  .featured-img {
+    height: 260px;
+    background: linear-gradient(135deg, #1c1917, #44403c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .featured-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(28,25,23,0.5));
+  }
+  .featured-content { padding: 2rem; }
+  .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-color);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 100px;
+  }
+  .featured-content h2 { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.8rem; }
+  .featured-content h2 a { color: var(--ink); text-decoration: none; transition: color 0.3s; }
+  .featured-content h2 a:hover { color: var(--rust); }
+  .post-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--muted); }
+  .author-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: white; }
+  .post-excerpt { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .read-more {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--rust); font-weight: 600; font-size: 0.88rem; text-decoration: none;
+    transition: gap 0.25s;
+  }
+  .read-more:hover { gap: 0.8rem; }
+
+  /* POST LIST */
+  .posts-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .post-card {
+    display: grid; grid-template-columns: 100px 1fr; gap: 1.5rem;
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none; color: inherit;
+  }
+  .post-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28,25,23,0.08); }
+  .post-thumb {
+    height: 90px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+  .post-card-body h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.3; }
+  .post-card-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+  .post-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
+  .post-card-meta { font-size: 0.78rem; color: var(--muted); }
+  .read-time { font-size: 0.75rem; color: var(--muted); background: var(--surface); padding: 0.2rem 0.6rem; border-radius: 100px; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+  .sidebar-widget { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+  .widget-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--surface); }
+  .newsletter-sub p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.65; }
+  .nl-form { display: flex; flex-direction: column; gap: 0.7rem; }
+  .nl-form input {
+    width: 100%; padding: 0.7rem 1rem; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.25s;
+  }
+  .nl-form input:focus { border-color: var(--amber); }
+  .nl-btn { width: 100%; padding: 0.75rem; background: var(--ink); color: white; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: background 0.25s; }
+  .nl-btn:hover { background: var(--rust); }
+  .category-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .category-list li a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 0; color: var(--ink); text-decoration: none; font-size: 0.9rem;
+    border-bottom: 1px solid var(--surface); transition: color 0.25s; font-weight: 500;
+  }
+  .category-list li a:hover { color: var(--rust); }
+  .cat-count { font-size: 0.78rem; background: var(--surface); color: var(--muted); padding: 0.15rem 0.5rem; border-radius: 100px; }
+  .trending-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .trending-list li { display: flex; gap: 0.8rem; }
+  .trend-num { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: rgba(28,25,23,0.1); line-height: 1; flex-shrink: 0; padding-top: 2px; }
+  .trend-title { font-size: 0.88rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .trend-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: rgba(255,255,255,0.45); text-align: center; padding: 2rem; font-size: 0.82rem; }
+
+  @media (max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .post-card { grid-template-columns: 70px 1fr; gap: 1rem; padding: 1rem; }
+    .post-thumb { height: 65px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="blog-brand">Dev<span>Diary</span></div>
+    <p class="blog-tagline">Insights, tutorials, and stories for curious web developers.</p>
+    <nav class="header-nav">
+      <a href="#" class="active">All Posts</a>
+      <a href="#">HTML & CSS</a>
+      <a href="#">JavaScript</a>
+      <a href="#">React</a>
+      <a href="#">Career</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-layout">
+  <main>
+    <!-- FEATURED -->
+    <div class="featured-label">★ Featured Post</div>
+    <article class="featured-post">
+      <div class="featured-img">⚡</div>
+      <div class="featured-content">
+        <div class="post-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Performance</span>
+        </div>
+        <h2><a href="#">The 10 JavaScript Performance Tips Every Developer Must Know in 2025</a></h2>
+        <div class="post-meta">
+          <div class="author-avatar">RM</div>
+          <span>Riya Mehta</span>
+          <span>·</span>
+          <span>April 22, 2025</span>
+          <span>·</span>
+          <span>8 min read</span>
+        </div>
+        <p class="post-excerpt">JavaScript performance has never been more critical. In this deep-dive, we explore real-world optimization techniques — from debouncing and memoization to Web Workers and lazy loading — backed by actual benchmark data and before/after comparisons that will make your apps fly.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+    </article>
+
+    <!-- POSTS -->
+    <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; margin-bottom:1.2rem; color:var(--muted); font-weight:600; letter-spacing:0.03em;">RECENT ARTICLES</h3>
+    <div class="posts-list">
+
+      <a class="post-card" href="#">
+        <div class="post-thumb" style="background:#eff6ff;">🎨</div>
+        <div class="post-card-body">
+          <div class="post-tags" style="margin-bottom:0.5rem;"><span class="tag">CSS</span></div>
+          <h3>CSS Grid vs Flexbox: When to Use Which (with Real Examples)</h3>
+          <p>Stop guessing — this guide breaks down every scenario where one layout method beats the other, with live code demos and visual comparisons.</p>
+          <div class="post-card-footer">
+            <span class="post-card-meta">Arjun Sharma · March 31, 2025</span>
+            <span class="read-time">6 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="#">
+        <div class="post-thumb" style="background:#f0fdf4;">⚛️</div>
+        <div class="post-card-body">
+          <div class="post-tags" style="margin-bottom:0.5rem;"><span class="tag">React</span><span class="tag">Hooks</span></div>
+          <h3>React useEffect: The Complete Mental Model You Need</h3>
+          <p>Confused by useEffect? This article builds your intuition from scratch using simple analogies and common real-world patterns — no more guessing.</p>
+          <div class="post-card-footer">
+            <span class="post-card-meta">Priya Rao · March 15, 2025</span>
+            <span class="read-time">10 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="#">
+        <div class="post-thumb" style="background:#fef9c3;">🚀</div>
+        <div class="post-card-body">
+          <div class="post-tags" style="margin-bottom:0.5rem;"><span class="tag">Career</span></div>
+          <h3>From Zero to Hired: My Journey Landing a Frontend Role in 4 Months</h3>
+          <p>An honest account of how I went from a complete beginner to receiving 3 job offers — including the resources, mistakes, and mindset that actually worked.</p>
+          <div class="post-card-footer">
+            <span class="post-card-meta">Kiran Bose · February 28, 2025</span>
+            <span class="read-time">12 min read</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-widget newsletter-sub">
+      <div class="widget-title">✉ Join 8,000+ Readers</div>
+      <p>Get the best web dev articles straight to your inbox every Tuesday. No spam — ever.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe Free</button>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">📂 Browse by Category</div>
+      <ul class="category-list">
+        <li><a href="#">HTML & CSS <span class="cat-count">24</span></a></li>
+        <li><a href="#">JavaScript <span class="cat-count">31</span></a></li>
+        <li><a href="#">React <span class="cat-count">18</span></a></li>
+        <li><a href="#">Backend <span class="cat-count">12</span></a></li>
+        <li><a href="#">Career & Life <span class="cat-count">9</span></a></li>
+        <li><a href="#">Tools & DevOps <span class="cat-count">15</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">🔥 Trending This Week</div>
+      <ul class="trending-list">
+        <li>
+          <div class="trend-num">01</div>
+          <div><div class="trend-title">How I Built a Full-Stack App in 48 Hours</div><div class="trend-meta">1.2k reads</div></div>
+        </li>
+        <li>
+          <div class="trend-num">02</div>
+          <div><div class="trend-title">TypeScript Generics Finally Explained Simply</div><div class="trend-meta">980 reads</div></div>
+        </li>
+        <li>
+          <div class="trend-num">03</div>
+          <div><div class="trend-title">Stop Overcomplicating Your CSS</div><div class="trend-meta">874 reads</div></div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>© 2025 DevDiary · Made with 💛 for developers who love to learn</footer>
+
+</body>
+</html>

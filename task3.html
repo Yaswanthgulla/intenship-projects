@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google</title>
+  <link rel="icon" href="https://www.google.com/favicon.ico" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: arial, sans-serif;
+      color: #202124;
+      background: #fff;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 20px;
+      font-size: 13px;
+    }
+    header a { color: rgba(0,0,0,0.87); }
+
+    .apps-btn {
+      background: none; border: none; padding: 8px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .apps-btn:hover { background: #f1f3f4; }
+    .apps-btn svg { width: 24px; height: 24px; fill: #5f6368; }
+
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #1a73e8; color: #fff;
+      font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: none;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      padding-top: 120px;
+    }
+
+    .logo {
+      font-size: 90px; font-weight: 400;
+      letter-spacing: -3px; margin-bottom: 28px;
+      font-family: arial, sans-serif; user-select: none;
+    }
+    .logo .b1 { color: #4285f4; }
+    .logo .r  { color: #ea4335; }
+    .logo .y  { color: #fbbc05; }
+    .logo .b2 { color: #4285f4; }
+    .logo .g  { color: #34a853; }
+    .logo .r2 { color: #ea4335; }
+
+    /* Search bar */
+    .search {
+      display: flex; align-items: center;
+      width: 100%; max-width: 584px;
+      margin: 0 16px; padding: 5px 14px;
+      border: 1px solid #dfe1e5; border-radius: 24px;
+      height: 44px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .search:hover,
+    .search:focus-within {
+      box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+      border-color: rgba(223,225,229,0);
+    }
+    .search .icon-search {
+      width: 20px; height: 20px; fill: #9aa0a6;
+      margin-right: 13px; flex-shrink: 0;
+    }
+    .search input {
+      flex: 1; border: none; outline: none;
+      font-size: 16px; background: transparent;
+      color: #202124; height: 100%;
+    }
+    .search button {
+      background: none; border: none; padding: 0 8px;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .search button svg { width: 24px; height: 24px; }
+
+    /* Buttons */
+    .btns {
+      display: flex; gap: 12px; margin-top: 28px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .btns button {
+      background: #f8f9fa; border: 1px solid #f8f9fa;
+      color: #3c4043; font-size: 14px;
+      padding: 0 16px; height: 36px;
+      border-radius: 4px; cursor: pointer;
+      font-family: inherit;
+    }
+    .btns button:hover {
+      box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+      border-color: #dadce0; color: #202124;
+    }
+
+    .lang {
+      margin-top: 24px; font-size: 13px; color: #4d5156;
+    }
+    .lang a { color: #1a0dab; margin-left: 4px; }
+
+    /* Footer */
+    footer {
+      background: #f2f2f2; font-size: 14px;
+      color: #70757a; margin-top: auto;
+    }
+    .footer-top {
+      padding: 15px 30px;
+      border-bottom: 1px solid #dadce0;
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; padding: 0 20px;
+    }
+    .footer-bottom ul { list-style: none; display: flex; flex-wrap: wrap; }
+    .footer-bottom ul li a { display: inline-block; padding: 15px 12px; }
+
+    @media (max-width: 600px) {
+      .logo { font-size: 64px; }
+      main { padding-top: 80px; }
+      .footer-bottom { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#">Gmail</a>
+    <a href="#">Images</a>
+    <button class="apps-btn" aria-label="Google apps">
+      <svg viewBox="0 0 24 24"><path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6-8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6-8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </button>
+    <button class="avatar" aria-label="Account">A</button>
+  </header>
+
+  <main>
+    <h1 class="logo">
+      <span class="b1">G</span><span class="r">o</span><span class="y">o</span><span class="b2">g</span><span class="g">l</span><span class="r2">e</span>
+    </h1>
+
+    <form class="search" onsubmit="event.preventDefault();">
+      <svg class="icon-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" aria-label="Search" autofocus />
+      <button type="button" aria-label="Search by voice">
+        <svg viewBox="0 0 24 24">
+          <path fill="#4285f4" d="M12 15c1.66 0 2.99-1.34 2.99-3L15 6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/>
+          <path fill="#34a853" d="M11 18.92h2V22h-2z"/>
+          <path fill="#f4b400" d="M7 12H5c0 2.76 2.24 5 5 5v-2c-1.66 0-3-1.34-3-3z"/>
+          <path fill="#ea4335" d="M19 12h-2c0 1.66-1.34 3-3 3v2c2.76 0 5-2.24 5-5z"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Search by image">
+        <svg viewBox="0 0 192 192">
+          <rect x="48" y="48" width="96" height="96" rx="8" fill="none" stroke="#4285f4" stroke-width="8"/>
+          <circle cx="80" cy="80" r="12" fill="#34a853"/>
+          <path d="M48 128l28-28 20 20 28-28 20 20v16a8 8 0 0 1-8 8H56a8 8 0 0 1-8-8z" fill="#ea4335" opacity="0.85"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="btns">
+      <button type="button">Google Search</button>
+      <button type="button">I'm Feeling Lucky</button>
+    </div>
+
+    <p class="lang">Google offered in: <a href="#">Español</a></p>
+  </main>
+
+  <footer>
+    <div class="footer-top">United States</div>
+    <div class="footer-bottom">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Advertising</a></li>
+        <li><a href="#">Business</a></li>
+        <li><a href="#">How Search works</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

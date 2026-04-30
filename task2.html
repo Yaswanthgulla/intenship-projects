@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumora — AI-Powered Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0a0a0f;
+    --surface: #12121a;
+    --border: rgba(255,255,255,0.08);
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Instrument Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .nav-links a:hover { color: white; }
+  .nav-cta {
+    padding: 0.65rem 1.5rem; background: var(--accent); color: white;
+    border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 500;
+    transition: opacity 0.3s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 70px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 5%;
+    position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; color: #a78bfa; margin-bottom: 2rem; letter-spacing: 0.05em;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #7c3aed; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05; max-width: 800px; margin-bottom: 1.5rem; color: white;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; line-height: 1.75; margin-bottom: 3rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem; background: var(--accent); color: white;
+    border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.4); }
+  .btn-ghost {
+    padding: 0.9rem 2.2rem; border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: white; }
+  .hero-stats { margin-top: 4rem; display: flex; gap: 4rem; justify-content: center; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: white; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SECTION */
+  section { padding: 6rem 5%; }
+  .section-tag { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; text-align: center; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: white; text-align: center; margin-bottom: 1rem; }
+  .section-sub { text-align: center; color: var(--muted); max-width: 500px; margin: 0 auto 4rem; line-height: 1.7; }
+
+  /* FEATURES */
+  #features { background: var(--surface); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
+  .feature-item { background: var(--surface); padding: 2.5rem; transition: background 0.3s; }
+  .feature-item:hover { background: #1a1a26; }
+  .feat-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .feat-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 0.7rem; }
+  .feat-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .tcard {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; transition: border-color 0.3s;
+  }
+  .tcard:hover { border-color: rgba(124,58,237,0.3); }
+  .stars { color: #fbbf24; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .tcard p { color: var(--text); font-size: 0.95rem; line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+  .tcard-author { display: flex; align-items: center; gap: 0.8rem; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: white; flex-shrink: 0; }
+  .author-name { font-weight: 500; color: white; font-size: 0.9rem; }
+  .author-role { font-size: 0.8rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: white; letter-spacing: 0.05em; margin-bottom: 1.2rem; }
+  .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 0.88rem; margin-bottom: 0.7rem; transition: color 0.3s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Lum<span>ora</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Docs</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Start Free Trial</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Now with GPT-4o Integration</div>
+  <h1>Your workspace,<br><span class="grad">reimagined with AI.</span></h1>
+  <p class="hero-sub">Lumora brings your team, tasks, and tools into one intelligent workspace — powered by AI to help you focus on what truly matters.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-primary">Get Started Free →</a>
+    <a href="#" class="btn-ghost">Watch Demo</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Active Teams</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+    <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime SLA</div></div>
+    <div class="stat"><div class="stat-num">3×</div><div class="stat-label">Faster Workflows</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">Why Lumora</div>
+  <h2 class="section-title">Everything your team needs</h2>
+  <p class="section-sub">Streamline collaboration with features built from the ground up for modern, distributed teams.</p>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon">🧠</div>
+      <div class="feat-title">AI-Powered Insights</div>
+      <p class="feat-desc">Get automated summaries, action items, and smart suggestions across all your projects and conversations.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Lightning Fast Search</div>
+      <p class="feat-desc">Find anything across docs, tasks, and messages in milliseconds with our semantic search engine.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">🔗</div>
+      <div class="feat-title">200+ Integrations</div>
+      <p class="feat-desc">Connect Lumora with Slack, GitHub, Figma, Notion, and your entire existing stack seamlessly.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">🛡️</div>
+      <div class="feat-title">Enterprise Security</div>
+      <p class="feat-desc">SOC 2 Type II certified with end-to-end encryption, SSO, and granular permissions control.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Real-Time Analytics</div>
+      <p class="feat-desc">Track team performance, project health, and bottlenecks with beautiful, interactive dashboards.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">🤝</div>
+      <div class="feat-title">Async Collaboration</div>
+      <p class="feat-desc">Built for remote teams with async video, threaded discussions, and timezone-aware scheduling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag">Social Proof</div>
+  <h2 class="section-title">Loved by teams worldwide</h2>
+  <p class="section-sub">Don't just take our word for it — here's what our customers say about Lumora.</p>
+  <div class="testimonials-grid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Lumora completely transformed how our remote team operates. The AI summaries alone save us 2+ hours every day."</p>
+      <div class="tcard-author">
+        <div class="avatar">SR</div>
+        <div><div class="author-name">Sarah Rodriguez</div><div class="author-role">Head of Product, Vercel</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"We tried 6 different tools before finding Lumora. The depth of integrations and the clean UX made it an obvious choice."</p>
+      <div class="tcard-author">
+        <div class="avatar">JK</div>
+        <div><div class="author-name">James Kim</div><div class="author-role">CTO, Finrise</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"The AI search is witchcraft. I can find any conversation from 6 months ago in under a second. Nothing else comes close."</p>
+      <div class="tcard-author">
+        <div class="avatar">MN</div>
+        <div><div class="author-name">Maya Nair</div><div class="author-role">Engineering Lead, Airbase</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Lum<span>ora</span></a>
+      <p>The AI-powered workspace that grows with your team. Built for speed, designed for humans.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#">Features</a>
+      <a href="#">Integrations</a>
+      <a href="#">Pricing</a>
+      <a href="#">Changelog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Security</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lumora Inc. All rights reserved.</p>
+    <p>Made with ♥ for distributed teams</p>
+  </div>
+</footer>
+
+</body>
+</html>
